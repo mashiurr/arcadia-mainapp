@@ -64,6 +64,8 @@ RUN sed -i -e 's/^zlib.output_compression\s*=.*/zlib.output_compression = Off/' 
 RUN echo "ServerName localhost" | tee /etc/apache2/conf-available/servername.conf
 RUN a2enconf servername
 
+RUN rm /var/www/html/index.html
+
 RUN a2dissite 000-default
 
 RUN chown -R www-data:www-data /var/www
