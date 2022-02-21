@@ -1,10 +1,9 @@
-image: docker:19.03.1
+image: docker:19.03.12
 
 services:
-  - docker:19.03.1-dind
+  - docker:19.03.12-dind
 
 before_script:
-  - echo $reg_user $reg_token
   - docker login registry.gitlab.com -u $reg_user -p $reg_token
 
 build:
